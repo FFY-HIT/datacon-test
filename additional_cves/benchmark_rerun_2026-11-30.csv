@@ -1,0 +1,6 @@
+cve,wall_seconds,download_seconds,build_stage_seconds,startup_stage_seconds,probe_stage_seconds,other_seconds,slowest_stage,status,scope,evidence
+CVE-2024-27919,47.290,25.016,0.000,4.820,10.431,7.023,下载,BOUNDED_DIFFERENTIAL,HTTP/2 memory retention and reset differential,CVE-2024-27919/evidence-1.29.1.json;CVE-2024-27919/evidence-1.29.2.json
+CVE-2024-50379,45.482,33.572,0.000,7.457,0.038,4.415,下载,ENV_BLOCKED,case-insensitive filesystem absent; prerequisites only,CVE-2024-50379/benchmark.json
+CVE-2022-22824,121.274,53.658,36.472,0.000,30.953,0.191,下载,FUNCTION_LEVEL_DIFFERENTIAL,white-box UBSan; probe stage includes Docker startup,CVE-2022-22824/benchmark.json
+CVE-2023-31418,154.207,101.382,0.000,44.451,2.875,5.499,下载,DIFFERENTIAL_OBSERVED,HTTP differential,CVE-2023-31418/rerun-8.8.2.json;CVE-2023-31418/rerun-8.9.0.json
+CVE-2023-36824,33.704,25.012,0.000,0.214,0.004,8.474,下载,DIFFERENTIAL_OBSERVED,Redis command output differential,CVE-2023-36824/evidence-7.0.11.json;CVE-2023-36824/evidence-7.0.12.json
