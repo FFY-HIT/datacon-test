@@ -10,6 +10,7 @@
 - `BUNDLE_README.md`、`BUNDLE_MANIFEST.json`：完整任务归档的使用说明与文件清单。
 - `network_cve_datacon_verified_tasks.tar.zst`：52 个已验证任务的完整**任务资产**归档（约 1.5 GB，通过 Git LFS 存储）。
 - `offline/`：Docker 基础镜像、Python 离线安装包、准备脚本和校验值（镜像归档也通过 Git LFS 存储）。
+- `additional_cves/CVE-2023-31418/`：原 100 条清单之外的 Elasticsearch HTTP OOM Docker 对照复现、证据与计时。
 
 ## 使用完整任务资产包
 
