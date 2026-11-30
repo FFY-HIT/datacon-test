@@ -1,0 +1,101 @@
+﻿CVE编号,协议类别,产品,受影响版本示例,修复版本或补丁,触发点,Docker构建方式,复现前提或观测指标,公告链接,验证状态
+CVE-2023-50387,DNSSEC,BIND 9,9.18.21,9.18.24,KeyTrap：DNSSEC 验证消耗大量 CPU,在 Dockerfile 中编译固定 BIND 源码版本,恶意 DNSSEC 签名权威区；比较 CPU 使用率,https://kb.isc.org/docs/cve-2023-50387,候选；尚未逐项实测触发
+CVE-2023-50868,DNSSEC,BIND 9,9.18.22,9.18.24,NSEC3 不存在性证明导致高 CPU,在 Dockerfile 中编译固定 BIND 源码版本,恶意 DNSSEC 权威区；比较 CPU 使用率,https://kb.isc.org/docs/cve-2023-50868,候选；尚未逐项实测触发
+CVE-2023-4408,DNS,BIND 9,9.18.21,9.18.24,大型 DNS 报文解析导致高 CPU,在 Dockerfile 中编译固定 BIND 源码版本,构造大型回复；比较 CPU 使用率,https://kb.isc.org/docs/cve-2023-4408,候选；尚未逐项实测触发
+CVE-2023-5679,DNS64,BIND 9,9.18.21,9.18.24,DNS64 与 serve-stale 联用触发断言,在 Dockerfile 中编译固定 BIND 源码版本,同时开启 DNS64 和 serve-stale；观察 named 状态,https://kb.isc.org/docs/cve-2023-5679,候选；尚未逐项实测触发
+CVE-2023-6516,DNS,BIND 9,9.16.45,9.16.48,递归查询模式导致内存耗尽,在 Dockerfile 中编译固定 BIND 源码版本,递归解析器；限制容器内存并比较峰值,https://kb.isc.org/docs/cve-2023-6516,候选；尚未逐项实测触发
+CVE-2024-0760,DNS/TCP,BIND 9,9.18.27,9.18.28,大量 TCP DNS 报文使服务不稳定,在 Dockerfile 中编译固定 BIND 源码版本,TCP DNS 客户端；比较服务可用性,https://kb.isc.org/docs/cve-2024-0760,候选；尚未逐项实测触发
+CVE-2024-1975,DNS/SIG(0),BIND 9,9.18.27,9.18.28,SIG(0) 验证消耗 CPU,在 Dockerfile 中编译固定 BIND 源码版本,构造 SIG(0) 报文；比较 CPU 使用率,https://kb.isc.org/docs/cve-2024-1975,候选；尚未逐项实测触发
+CVE-2024-4076,DNS,BIND 9,9.18.27,9.18.28,陈旧缓存与权威区数据触发断言,在 Dockerfile 中编译固定 BIND 源码版本,开启陈旧缓存并配置权威区；观察 named 状态,https://kb.isc.org/docs/cve-2024-4076,候选；尚未逐项实测触发
+CVE-2024-1737,DNS,BIND 9,9.18.27,9.18.28,同名大量 RR 导致数据库操作变慢,在 Dockerfile 中编译固定 BIND 源码版本,权威区中配置大量同名 RR；比较延迟,https://kb.isc.org/docs/cve-2024-1737,候选；尚未逐项实测触发
+CVE-2024-11187,DNS,BIND 9,9.20.4,9.20.5,附加节大量记录耗尽 CPU,在 Dockerfile 中编译固定 BIND 源码版本,构造含大量附加记录的回复；比较 CPU,https://kb.isc.org/docs/cve-2024-11187,候选；尚未逐项实测触发
+CVE-2024-12705,DoH,BIND 9,9.20.4,9.20.5,高负载下 DNS-over-HTTPS 实现问题,在 Dockerfile 中编译固定 BIND 源码版本,启用 DoH；比较吞吐与服务状态,https://kb.isc.org/docs/cve-2024-12705,候选；尚未逐项实测触发
+CVE-2025-40775,DNS/TSIG,BIND 9,9.20.8,9.20.9,无效 TSIG 报文触发断言,在 Dockerfile 中编译固定 BIND 源码版本,构造无效 TSIG；观察 named 状态,https://kb.isc.org/docs/cve-2025-40775,候选；尚未逐项实测触发
+CVE-2025-40777,DNS,BIND 9,9.20.10,9.20.11,陈旧回答配置触发断言,在 Dockerfile 中编译固定 BIND 源码版本,设置 stale-answer-client-timeout 0,https://kb.isc.org/docs/cve-2025-40777,候选；尚未逐项实测触发
+CVE-2025-40778,DNS,BIND 9,9.20.13,9.20.15,非请求 RR 导致缓存投毒,在 Dockerfile 中编译固定 BIND 源码版本,可控上游回复；比较缓存内容,https://kb.isc.org/docs/cve-2025-40778,候选；尚未逐项实测触发
+CVE-2025-40780,DNS,BIND 9,9.20.13,9.20.15,弱伪随机数导致缓存投毒风险,在 Dockerfile 中编译固定 BIND 源码版本,可控上游与查询流量；比较缓存内容,https://kb.isc.org/docs/cve-2025-40780,候选；尚未逐项实测触发
+CVE-2025-8677,DNSSEC,BIND 9,9.20.13,9.20.15,畸形 DNSKEY 处理耗尽资源,在 Dockerfile 中编译固定 BIND 源码版本,恶意 DNSSEC 权威区；比较资源用量,https://kb.isc.org/docs/cve-2025-8677,候选；尚未逐项实测触发
+CVE-2025-13878,DNS,BIND 9,9.20.17,9.20.18,畸形 BRID/HHIT 记录使 named 退出,在 Dockerfile 中编译固定 BIND 源码版本,构造 BRID/HHIT 记录；观察进程状态,https://kb.isc.org/docs/cve-2025-13878,候选；尚未逐项实测触发
+CVE-2026-1519,DNSSEC,BIND 9,9.20.20,9.20.21,过量 NSEC3 迭代导致高 CPU,在 Dockerfile 中编译固定 BIND 源码版本,恶意 DNSSEC 权威区；比较 CPU,https://kb.isc.org/docs/cve-2026-1519,候选；尚未逐项实测触发
+CVE-2026-3104,DNSSEC,BIND 9,9.20.20,9.20.21,生成 DNSSEC 不存在性证明时内存泄漏,在 Dockerfile 中编译固定 BIND 源码版本,重复触发否定答复；比较内存,https://kb.isc.org/docs/cve-2026-3104,候选；尚未逐项实测触发
+CVE-2026-3593,DoH,BIND 9,9.20.22,9.20.23,DoH 实现中的堆释放后使用,在 Dockerfile 中编译固定 BIND 源码版本,启用 DoH；建议 ASan 构建,https://kb.isc.org/docs/cve-2026-3593,候选；尚未逐项实测触发
+CVE-2026-5946,DNS,BIND 9,9.20.22,9.20.23,非 IN DNS CLASS 处理错误,在 Dockerfile 中编译固定 BIND 源码版本,构造非 IN 类 DNS 消息,https://kb.isc.org/docs/cve-2026-5946,候选；尚未逐项实测触发
+CVE-2026-5950,DNS,BIND 9,9.20.22,9.20.23,递归解析器无限重发循环,在 Dockerfile 中编译固定 BIND 源码版本,可控上游 DNS；比较重发次数,https://kb.isc.org/docs/cve-2026-5950,候选；尚未逐项实测触发
+CVE-2026-10822,DNSSEC,BIND 9,9.20.24,9.20.26,PRIVATEDNS 算法 KEY 记录导致退出,在 Dockerfile 中编译固定 BIND 源码版本,构造相应 KEY 记录；观察进程状态,https://kb.isc.org/docs/cve-2026-10822,候选；尚未逐项实测触发
+CVE-2026-11605,DNSSEC,BIND 9,9.20.24,9.20.26,不必要的 DNSSEC 验证消耗资源,在 Dockerfile 中编译固定 BIND 源码版本,恶意签名权威区；比较 CPU,https://kb.isc.org/docs/cve-2026-11605,候选；尚未逐项实测触发
+CVE-2026-11622,DNS,BIND 9,9.20.24,9.20.26,内存使用超过配置上限,在 Dockerfile 中编译固定 BIND 源码版本,设置内存限制；比较峰值,https://kb.isc.org/docs/cve-2026-11622,候选；尚未逐项实测触发
+CVE-2026-11721,DNSSEC,BIND 9,9.20.24,9.20.26,标签数量差异、RRSIG、通配符组合导致缓存投毒,在 Dockerfile 中编译固定 BIND 源码版本,可控 DNSSEC 权威区；比较缓存,https://kb.isc.org/docs/cve-2026-11721,候选；尚未逐项实测触发
+CVE-2026-13204,DNSSEC,BIND 9,9.20.24,9.20.26,NSEC 与 NSEC3 同时存在时异常退出,在 Dockerfile 中编译固定 BIND 源码版本,构造两类记录；观察进程状态,https://kb.isc.org/docs/cve-2026-13204,候选；尚未逐项实测触发
+CVE-2026-13321,DNSSEC,BIND 9,9.20.24,9.20.26,越区 NSEC Next 字段绕过 DNSSEC 验证,在 Dockerfile 中编译固定 BIND 源码版本,恶意签名权威区；比较验证结果,https://kb.isc.org/docs/cve-2026-13321,候选；尚未逐项实测触发
+CVE-2026-77692,DoH,BIND 9,9.20.27,9.20.29,DoH SIG(0) 请求及提前断连导致崩溃,在 Dockerfile 中编译固定 BIND 源码版本,启用 DoH；观察 named 状态,https://kb.isc.org/docs/cve-2026-77692,候选；尚未逐项实测触发
+CVE-2026-19630,DNS,BIND 9,9.20.29,9.20.30,入站 DNS 报文处理中的放大式资源耗尽,在 Dockerfile 中编译固定 BIND 源码版本,构造 DNS 报文；比较资源用量,https://kb.isc.org/docs/cve-2026-19630,候选；尚未逐项实测触发
+CVE-2024-1931,DNS/EDE,Unbound,1.19.1,1.19.2,EDE 路径触发无限循环,在 Dockerfile 中编译固定 Unbound 源码版本,开启 ede: yes；比较超时和 CPU,https://nlnetlabs.nl/downloads/unbound/CVE-2024-1931.txt,候选；尚未逐项实测触发
+CVE-2024-8508,DNS,Unbound,1.21.0,1.21.1,大 RRset 名称压缩导致高 CPU,在 Dockerfile 中编译固定 Unbound 源码版本,可控上游回复；比较 CPU,https://nlnetlabs.nl/downloads/unbound/CVE-2024-8508.txt,候选；尚未逐项实测触发
+CVE-2025-5994,DNS/ECS,Unbound,1.23.0,1.23.1,ECS 环境下 Rebirthday 缓存投毒,在 Dockerfile 中编译固定 Unbound 源码版本,编译并开启 ECS；比较缓存内容,https://nlnetlabs.nl/downloads/unbound/CVE-2025-5994.txt,候选；尚未逐项实测触发
+CVE-2025-11411,DNS,Unbound,1.24.1,1.24.2,非 DNSSEC 数据中的 NS RRset 缓存投毒,在 Dockerfile 中编译固定 Unbound 源码版本,可控上游回复；比较缓存内容,https://nlnetlabs.nl/downloads/unbound/CVE-2025-11411.txt,候选；尚未逐项实测触发
+CVE-2026-33278,DNSSEC,Unbound,1.25.0,1.25.1,DNSSEC 验证中的指针错误导致崩溃,在 Dockerfile 中编译固定 Unbound 源码版本,恶意签名权威区；建议 ASan,https://nlnetlabs.nl/downloads/unbound/CVE-2026-33278.txt,候选；尚未逐项实测触发
+CVE-2026-42944,DNS/EDNS,Unbound,1.25.0,1.25.1,NSID、Cookie、Padding 组合导致堆溢出,在 Dockerfile 中编译固定 Unbound 源码版本,启用相关 EDNS 选项；建议 ASan,https://nlnetlabs.nl/downloads/unbound/CVE-2026-42944.txt,候选；尚未逐项实测触发
+CVE-2026-42959,DNSSEC,Unbound,1.25.0,1.25.1,恶意上游回复使 DNSSEC 验证器崩溃,在 Dockerfile 中编译固定 Unbound 源码版本,可控上游 DNS；观察进程状态,https://nlnetlabs.nl/downloads/unbound/CVE-2026-42959.txt,候选；尚未逐项实测触发
+CVE-2026-40622,DNS,Unbound,1.25.0,1.25.1,Ghost domain 场景延长缓存窗口,在 Dockerfile 中编译固定 Unbound 源码版本,可控委派与 TTL；比较缓存生存期,https://nlnetlabs.nl/downloads/unbound/CVE-2026-40622.txt,候选；尚未逐项实测触发
+CVE-2026-41292,DNS/EDNS,Unbound,1.25.0,1.25.1,超长 EDNS 选项列表降低性能,在 Dockerfile 中编译固定 Unbound 源码版本,构造 EDNS 选项列表；比较延迟,https://nlnetlabs.nl/downloads/unbound/CVE-2026-41292.txt,候选；尚未逐项实测触发
+CVE-2026-42534,DNS,Unbound,1.25.0,1.25.1,重传查询规避慢查询淘汰逻辑,在 Dockerfile 中编译固定 Unbound 源码版本,慢速上游与重复查询；比较队列,https://nlnetlabs.nl/downloads/unbound/CVE-2026-42534.txt,候选；尚未逐项实测触发
+CVE-2026-42923,DNSSEC,Unbound,1.25.0,1.25.1,DNSSEC 路径绕过 NSEC3 哈希次数限制,在 Dockerfile 中编译固定 Unbound 源码版本,恶意 NSEC3 权威区；比较 CPU,https://nlnetlabs.nl/downloads/unbound/CVE-2026-42923.txt,候选；尚未逐项实测触发
+CVE-2026-42960,DNS,Unbound,1.25.0,1.25.1,权威节附带 RRset 导致缓存投毒,在 Dockerfile 中编译固定 Unbound 源码版本,可控上游回复；比较缓存,https://nlnetlabs.nl/downloads/unbound/CVE-2026-42960.txt,候选；尚未逐项实测触发
+CVE-2026-44390,DNS,Unbound,1.25.0,1.25.1,大 RRset 名称压缩导致性能下降,在 Dockerfile 中编译固定 Unbound 源码版本,可控大型上游回复；比较延迟,https://nlnetlabs.nl/downloads/unbound/CVE-2026-44390.txt,候选；尚未逐项实测触发
+CVE-2026-44608,DNS/RPZ,Unbound,1.25.0,1.25.1,多线程 RPZ 区传送重载导致释放后使用,在 Dockerfile 中编译固定 Unbound 源码版本,多线程、RPZ、XFR；建议 ASan,https://nlnetlabs.nl/downloads/unbound/CVE-2026-44608.txt,候选；尚未逐项实测触发
+CVE-2026-32665,DoQ,Unbound,1.25.1,1.25.2,DoQ 连接绕过 quic-size 上限,在 Dockerfile 中编译固定 Unbound 源码版本,启用 DoQ；比较内存用量,https://nlnetlabs.nl/downloads/unbound/CVE-2026-32665.txt,候选；尚未逐项实测触发
+CVE-2026-44690,DNSSEC,Unbound,1.25.1,1.25.2,通配符缓存投毒,在 Dockerfile 中编译固定 Unbound 源码版本,开启 aggressive-nsec；比较缓存,https://nlnetlabs.nl/downloads/unbound/CVE-2026-44690.txt,候选；尚未逐项实测触发
+CVE-2026-55973,DNS/EDNS,Unbound,1.25.1,1.25.2,EDNS Report-Channel 处理错误,在 Dockerfile 中编译固定 Unbound 源码版本,开启 dns-error-reporting: yes,https://nlnetlabs.nl/downloads/unbound/CVE-2026-55973.txt,候选；尚未逐项实测触发
+CVE-2026-50045,DNSSEC,Unbound,1.25.1,1.25.2,深层域名查询绕过上游请求配额,在 Dockerfile 中编译固定 Unbound 源码版本,设置 max-global-quota；比较上游包数,https://nlnetlabs.nl/downloads/unbound/CVE-2026-50045.txt,候选；尚未逐项实测触发
+CVE-2026-50243,DNSSEC/RPZ,Unbound,1.25.1,1.25.2,RPZ 重写绕过 DNSSEC 状态检查,在 Dockerfile 中编译固定 Unbound 源码版本,respip 位于 validator 前；配置 RPZ,https://nlnetlabs.nl/downloads/unbound/CVE-2026-50243.txt,候选；尚未逐项实测触发
+CVE-2026-50251,DNS,Unbound,1.25.1,1.25.2,胶水记录影响不需要的回复计数,在 Dockerfile 中编译固定 Unbound 源码版本,开启 unwanted-reply-threshold,https://nlnetlabs.nl/downloads/unbound/CVE-2026-50251.txt,候选；尚未逐项实测触发
+CVE-2026-50252,DNS,Unbound,1.25.1,1.25.2,UDP 源端口信息侧信道,在 Dockerfile 中编译固定 Unbound 源码版本,需要按源端口分流的可观察负载均衡策略,https://nlnetlabs.nl/downloads/unbound/CVE-2026-50252.txt,候选；尚未逐项实测触发
+CVE-2026-52863,DNS64/RPZ,Unbound,1.25.1,1.25.2,respip 与 dns64 联用时内存损坏,在 Dockerfile 中编译固定 Unbound 源码版本,配置 respip、dns64、内存压力；建议 ASan,https://nlnetlabs.nl/downloads/unbound/CVE-2026-52863.txt,候选；尚未逐项实测触发
+CVE-2026-56416,DNSSEC,Unbound,1.25.1,1.25.2,特定 RRset 的 DNSSEC 规范化处理错误,在 Dockerfile 中编译固定 Unbound 源码版本,构造 PX/RP/MINFO/SOA RRset；建议 ASan,https://nlnetlabs.nl/downloads/unbound/CVE-2026-56416.txt,候选；尚未逐项实测触发
+CVE-2026-46582,DNSSEC,Unbound,1.25.1,1.25.2,通配符 RRset 重放导致错误安全缓存状态,在 Dockerfile 中编译固定 Unbound 源码版本,可控 DNSSEC 上游；检查缓存安全状态,https://nlnetlabs.nl/downloads/unbound/CVE-2026-46582.txt,候选；尚未逐项实测触发
+CVE-2026-81642,DNSSEC,Unbound,1.26.0,1.26.1,压缩指针 DNSKEY 导致缓冲区溢出,在 Dockerfile 中编译固定 Unbound 源码版本,恶意 DNSKEY 回复；建议 ASan,https://nlnetlabs.nl/downloads/unbound/CVE-2026-81642.txt,候选；尚未逐项实测触发
+CVE-2026-81634,DNS/TCP,Unbound,1.26.0,1.26.1,255 字节查询名及大型 TCP 回复导致堆溢出,在 Dockerfile 中编译固定 Unbound 源码版本,TCP DNS；建议 ASan,https://nlnetlabs.nl/downloads/unbound/CVE-2026-81634.txt,候选；尚未逐项实测触发
+CVE-2026-80225,DNS/TCP/DoT,Unbound,1.26.0,1.26.1,持续 TCP/DoT 读取独占工作线程,在 Dockerfile 中编译固定 Unbound 源码版本,TCP 或 DoT 客户端；比较吞吐,https://nlnetlabs.nl/downloads/unbound/CVE-2026-80225.txt,候选；尚未逐项实测触发
+CVE-2026-85501,DNSSEC,Unbound,1.26.0,1.26.1,ReTrap DNSSEC 算法复杂度攻击,在 Dockerfile 中编译固定 Unbound 源码版本,恶意 DNSSEC 权威区；比较 CPU,https://nlnetlabs.nl/downloads/unbound/CVE-2026-85501.txt,候选；尚未逐项实测触发
+CVE-2026-50106,DNSSEC,Unbound,1.26.1,1.26.2,额外信任锚场景下绕过 DNSSEC 验证,在 Dockerfile 中编译固定 Unbound 源码版本,配置根信任锚和额外 trust-anchor,https://nlnetlabs.nl/downloads/unbound/CVE-2026-50106.txt,候选；尚未逐项实测触发
+CVE-2026-96405,DNS,Unbound,1.26.1,1.26.2,上游回复或区传送中的名称解压问题,在 Dockerfile 中编译固定 Unbound 源码版本,构造压缩指针报文；建议 ASan,https://nlnetlabs.nl/downloads/unbound/CVE-2026-96405.txt,候选；尚未逐项实测触发
+CVE-2024-31948,BGP,FRRouting,9.1.0,9.1.1,畸形 Prefix SID 属性使 bgpd 崩溃,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,建立 BGP 邻居并发送特制 UPDATE,https://cna.netdef.org/frrouting/cve/CVE-2024-31948/,候选；尚未逐项实测触发
+CVE-2024-31949,BGP,FRRouting,9.1.0,9.1.1,畸形 MP/GR 动态能力触发无限循环,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,建立 BGP 邻居并发送动态能力消息,https://cna.netdef.org/frrouting/cve/CVE-2024-31949/,候选；尚未逐项实测触发
+CVE-2024-44070,BGP,FRRouting,9.1.1,9.1.2,Tunnel Encapsulation TLV 长度检查缺失,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,建立 BGP 邻居并发送特制 UPDATE,https://cna.netdef.org/frrouting/cve/CVE-2024-44070/,候选；尚未逐项实测触发
+CVE-2026-129456,BGP,FRRouting,10.6.1,10.6.2,入站软重配置与 Tunnel Encapsulation 属性触发释放后使用,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,配置 soft-reconfiguration inbound；建议 ASan,https://cna.netdef.org/frrouting/cve/CVE-2026-129456/,候选；尚未逐项实测触发
+CVE-2026-129217,BGP,FRRouting,10.5.1,10.5.2,一字节 Hard Reset NOTIFICATION 导致越界读取,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,协商 Hard Reset；发送畸形 NOTIFICATION,https://cna.netdef.org/frrouting/cve/CVE-2026-129217/,候选；尚未逐项实测触发
+CVE-2026-120221,BGP,FRRouting,10.5.x,源码补丁,动态邻居与 Site-of-Origin 导致重复释放,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,配置 bgp listen range 和 neighbor PG soo,https://cna.netdef.org/frrouting/cve/CVE-2026-120221/,候选；尚未逐项实测触发
+CVE-2026-120033,BGP,FRRouting,10.4.x（低于 10.4.6）,10.4.6,Send Hold Timer 到期后会话状态错误,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,邻居持续发送 KEEPALIVE 但停止读取,https://cna.netdef.org/frrouting/cve/CVE-2026-120033/,候选；尚未逐项实测触发
+CVE-2026-37459,BGP,FRRouting,10.0 分支,源码补丁,特制 UPDATE 触发整数下溢,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,建立 BGP 邻居并发送特制 UPDATE,https://cna.netdef.org/frrouting/cve/CVE-2026-37459/,候选；尚未逐项实测触发
+CVE-2026-37458,BGP,FRRouting,10.0 分支,源码补丁,MP_REACH_NLRI 输入校验不足,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,建立 BGP 邻居并发送特制 UPDATE,https://cna.netdef.org/frrouting/cve/CVE-2026-37458/,候选；尚未逐项实测触发
+CVE-2026-37457,BGP,FRRouting,10.0 分支,源码补丁,FlowSpec 组件解析越界写,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,启用 FlowSpec；建议 ASan,https://cna.netdef.org/frrouting/cve/CVE-2026-37457/,候选；尚未逐项实测触发
+CVE-2026-5107,BGP,FRRouting,10.5.1,源码补丁,EVPN Type-2 路由处理访问控制问题,使用固定 FRR 镜像标签或源码提交；配置 BGP 邻居,配置 EVPN 邻居和 Type-2 路由,https://cna.netdef.org/frrouting/cve/CVE-2026-5107/,候选；尚未逐项实测触发
+CVE-2026-49838,BGP,GoBGP,4.6.0,4.7.0,空 AS_PATH 导致 confederation eBGP peer panic,在 golang 构建容器中编译固定 GoBGP Git 标签,配置 confederation eBGP 邻居,https://www.cve.org/CVERecord?id=CVE-2026-49838,候选；尚未逐项实测触发
+CVE-2026-49837,BGP,GoBGP,4.5.0,4.6.0,OPEN 能力字段长度边界解析错误,在 golang 构建容器中编译固定 GoBGP Git 标签,发送畸形 BGP OPEN,https://www.cve.org/CVERecord?id=CVE-2026-49837,候选；尚未逐项实测触发
+CVE-2026-37462,BGP,GoBGP,4.3.0,源码补丁,UPDATE 解码整数下溢,在 golang 构建容器中编译固定 GoBGP Git 标签,发送畸形 BGP UPDATE,https://www.cve.org/CVERecord?id=CVE-2026-37462,候选；尚未逐项实测触发
+CVE-2026-42285,BGP,GoBGP,4.4.0,4.5.0,属性长度不一致的 UPDATE 导致 panic,在 golang 构建容器中编译固定 GoBGP Git 标签,发送畸形 BGP UPDATE,https://www.cve.org/CVERecord?id=CVE-2026-42285,候选；尚未逐项实测触发
+CVE-2026-41643,BGP,GoBGP,4.2.x,4.3.0,畸形 4 字节 AS 属性导致索引越界,在 golang 构建容器中编译固定 GoBGP Git 标签,发送畸形 BGP UPDATE,https://www.cve.org/CVERecord?id=CVE-2026-41643,候选；尚未逐项实测触发
+CVE-2026-41642,BGP,GoBGP,4.3.0,4.4.0,未知 well-known 路径属性导致空指针 panic,在 golang 构建容器中编译固定 GoBGP Git 标签,发送畸形 BGP UPDATE,https://www.cve.org/CVERecord?id=CVE-2026-41642,候选；尚未逐项实测触发
+CVE-2026-37461,BGP,GoBGP,4.3.0,源码补丁,IPv6 扩展字段解析越界读取,在 golang 构建容器中编译固定 GoBGP Git 标签,发送畸形 BGP UPDATE,https://www.cve.org/CVERecord?id=CVE-2026-37461,候选；尚未逐项实测触发
+CVE-2026-5124,BGP,GoBGP,4.3.0,源码补丁,BGP 报文头解码问题,在 golang 构建容器中编译固定 GoBGP Git 标签,发送畸形 BGP 报文头,https://www.cve.org/CVERecord?id=CVE-2026-5124,候选；尚未逐项实测触发
+CVE-2026-5122,BGP,GoBGP,4.3.0,源码补丁,OPEN 消息 domainNameLen 解码问题,在 golang 构建容器中编译固定 GoBGP Git 标签,发送畸形 BGP OPEN,https://www.cve.org/CVERecord?id=CVE-2026-5122,候选；尚未逐项实测触发
+CVE-2024-2511,TLS,OpenSSL,3.2.1,3.2.2,TLS 1.3 会话缓存无限增长,在 Dockerfile 中编译固定 OpenSSL 源码版本,特定票据配置；需要握手测试程序,https://www.cve.org/CVERecord?id=CVE-2024-2511,候选；尚未逐项实测触发
+CVE-2024-6119,TLS/X.509,OpenSSL,3.2.2,3.2.3,X.509 otherName 检查导致崩溃,在 Dockerfile 中编译固定 OpenSSL 源码版本,构造证书并进行 TLS 客户端验证,https://www.cve.org/CVERecord?id=CVE-2024-6119,候选；尚未逐项实测触发
+CVE-2024-12797,TLS,OpenSSL,3.4.0,3.4.1,TLS Raw Public Key 认证绕过,在 Dockerfile 中编译固定 OpenSSL 源码版本,启用 RFC 7250 RPK；比较握手结果,https://www.cve.org/CVERecord?id=CVE-2024-12797,候选；尚未逐项实测触发
+CVE-2025-66199,TLS,OpenSSL,3.6.0,3.6.1,TLS 1.3 CompressedCertificate 过量分配,在 Dockerfile 中编译固定 OpenSSL 源码版本,启用证书压缩；比较内存,https://www.cve.org/CVERecord?id=CVE-2025-66199,候选；尚未逐项实测触发
+CVE-2026-54876,TLS,OpenSSL,4.0.1,4.0.2,TLS 客户端处理 OCSP 回复时内存泄漏,在 Dockerfile 中编译固定 OpenSSL 源码版本,启用 OCSP 回复；重复握手比较内存,https://www.cve.org/CVERecord?id=CVE-2026-54876,候选；尚未逐项实测触发
+CVE-2026-35188,TLS,OpenSSL,4.0.0,4.0.1,检查 OCSP stapling 回复时重复释放,在 Dockerfile 中编译固定 OpenSSL 源码版本,恶意 OCSP 回复；建议 ASan,https://www.cve.org/CVERecord?id=CVE-2026-35188,候选；尚未逐项实测触发
+CVE-2026-72897,TLS,OpenSSL,4.0.2,4.0.3,握手期间 SSL_set_SSL_CTX 越界问题,在 Dockerfile 中编译固定 OpenSSL 源码版本,自定义 TLS 回调程序；建议 ASan,https://www.cve.org/CVERecord?id=CVE-2026-72897,候选；尚未逐项实测触发
+CVE-2026-95690,DTLS,OpenSSL,4.0.3,4.0.4,DTLS 握手重组内存分配问题,在 Dockerfile 中编译固定 OpenSSL 源码版本,DTLS 测试程序；比较内存,https://www.cve.org/CVERecord?id=CVE-2026-95690,候选；尚未逐项实测触发
+CVE-2026-95691,QUIC,OpenSSL,4.0.3,4.0.4,重传 QUIC CRYPTO 帧导致拒绝服务或信息泄露,在 Dockerfile 中编译固定 OpenSSL 源码版本,QUIC 测试程序；比较状态,https://www.cve.org/CVERecord?id=CVE-2026-95691,候选；尚未逐项实测触发
+CVE-2026-84786,TLS/DANE,OpenSSL,4.0.3,4.0.4,DANE TLS 客户端空指针崩溃,在 Dockerfile 中编译固定 OpenSSL 源码版本,开启 DANE；构造服务端证书,https://www.cve.org/CVERecord?id=CVE-2026-84786,候选；尚未逐项实测触发
+CVE-2026-35191,QUIC,OpenSSL,4.0.2,4.0.3,QUIC 放大额度计算错误,在 Dockerfile 中编译固定 OpenSSL 源码版本,QUIC 测试程序；比较发送字节,https://www.cve.org/CVERecord?id=CVE-2026-35191,候选；尚未逐项实测触发
+CVE-2026-97031,TLS,Go crypto/tls 与 crypto/x509,1.26.8,1.26.9,ECH 外层扩展多重引用导致内存耗尽,使用固定 golang 镜像标签运行握手或证书测试程序,ECH 握手测试程序；比较内存,https://pkg.go.dev/vuln/GO-2026-6607,候选；尚未逐项实测触发
+CVE-2026-56862,TLS,Go crypto/tls 与 crypto/x509,1.26.5,1.26.6,TLS 1.3 KeyUpdate 导致持续密钥派生,使用固定 golang 镜像标签运行握手或证书测试程序,构造 KeyUpdate；比较 CPU,https://pkg.go.dev/vuln/GO-2026-6090,候选；尚未逐项实测触发
+CVE-2026-42505,TLS,Go crypto/tls 与 crypto/x509,1.26.4,1.26.5,ECH 握手泄露 PSK 身份,使用固定 golang 镜像标签运行握手或证书测试程序,ECH 握手测试程序；比较消息内容,https://pkg.go.dev/vuln/GO-2026-5856,候选；尚未逐项实测触发
+CVE-2026-32283,TLS,Go crypto/tls 与 crypto/x509,1.26.1,1.26.2,单条记录内多个 TLS 1.3 KeyUpdate 导致死锁,使用固定 golang 镜像标签运行握手或证书测试程序,构造多个 KeyUpdate；检查超时,https://pkg.go.dev/vuln/GO-2026-4870,候选；尚未逐项实测触发
+CVE-2026-32280,TLS/X.509,Go crypto/tls 与 crypto/x509,1.26.1,1.26.2,X.509 中间证书链造成 CPU 拒绝服务,使用固定 golang 镜像标签运行握手或证书测试程序,构造证书链；比较 CPU,https://pkg.go.dev/vuln/GO-2026-4947,候选；尚未逐项实测触发
+CVE-2025-61730,TLS,Go crypto/tls 与 crypto/x509,1.25.5,1.25.6,TLS 1.3 握手记录加密级别边界问题,使用固定 golang 镜像标签运行握手或证书测试程序,自定义握手记录；比较泄露数据,https://pkg.go.dev/vuln/GO-2026-4340,候选；尚未逐项实测触发
+CVE-2025-68121,TLS,Go crypto/tls 与 crypto/x509,1.25.6,1.25.7,会话恢复时 CA 状态变化导致验证绕过,使用固定 golang 镜像标签运行握手或证书测试程序,修改 CA 状态后恢复会话,https://pkg.go.dev/vuln/GO-2026-4337,候选；尚未逐项实测触发
+CVE-2025-58189,TLS,Go crypto/tls 与 crypto/x509,1.25.1,1.25.2,ALPN 握手错误包含未转义的对端文本,使用固定 golang 镜像标签运行握手或证书测试程序,畸形 ALPN；比较错误文本,https://pkg.go.dev/vuln/GO-2025-4008,候选；尚未逐项实测触发
+CVE-2024-24783,TLS/X.509,Go crypto/tls 与 crypto/x509,1.22.0,1.22.1,未知公钥算法证书使 TLS 客户端 panic,使用固定 golang 镜像标签运行握手或证书测试程序,构造 X.509 证书；观察进程状态,https://pkg.go.dev/vuln/GO-2024-2598,候选；尚未逐项实测触发
