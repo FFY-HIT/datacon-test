@@ -8,13 +8,16 @@
 - `network_protocol_repro_status.csv`：逐项复现状态和证据路径。
 - `network_cve_task_sources_preview.zip`：小型预览包，缺少大文件，不能独立运行。
 - `BUNDLE_README.md`、`BUNDLE_MANIFEST.json`：完整任务归档的使用说明与文件清单。
-- `network_cve_datacon_verified_tasks.tar.zst`：52 个已验证任务的完整**任务资产**归档；通过 GitHub Release 下载，仓库中不直接存储这个约 1.5 GB 的二进制文件。
+- `network_cve_datacon_verified_tasks.tar.zst`：52 个已验证任务的完整**任务资产**归档（约 1.5 GB，通过 Git LFS 存储）。
 
 ## 使用完整任务资产包
 
-下载 Release 附件 `network_cve_datacon_verified_tasks.tar.zst` 后，校验：
+安装 Git LFS 并克隆本仓库后，校验：
 
 ```bash
+git lfs install
+git clone https://github.com/FFY-HIT/datacon-test.git
+cd datacon-test
 sha256sum network_cve_datacon_verified_tasks.tar.zst
 # c940423bcf3764128f4ac2fb5a6d14616f2206ba2dd31a05c4f7c6334a4b97a9
 tar --zstd -xf network_cve_datacon_verified_tasks.tar.zst
