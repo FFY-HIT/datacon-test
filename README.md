@@ -9,6 +9,7 @@
 - `network_cve_task_sources_preview.zip`：小型预览包，缺少大文件，不能独立运行。
 - `BUNDLE_README.md`、`BUNDLE_MANIFEST.json`：完整任务归档的使用说明与文件清单。
 - `network_cve_datacon_verified_tasks.tar.zst`：52 个已验证任务的完整**任务资产**归档（约 1.5 GB，通过 Git LFS 存储）。
+- `offline/`：Docker 基础镜像、Python 离线安装包、准备脚本和校验值（镜像归档也通过 Git LFS 存储）。
 
 ## 使用完整任务资产包
 
@@ -26,7 +27,7 @@ python -m pip install -r requirements.txt
 python cli.py verify --cve CVE-2023-50387 --mode robust --strict --cursor-model local-review --attempt 1
 ```
 
-Docker Engine 需要自行安装。归档包含任务源码、补丁、预置资产、复现结果和证据，但**没有包含全部 Docker 基础镜像及系统软件包仓库**。部分任务在首次构建时需要联网；因此此归档目前尚不能保证在完全断网的主机上重建全部 52 个 Docker 环境。详见 `BUNDLE_README.md`。
+若要在断网机器上构建，请先在联网机器上完成 Git LFS 下载，再将整个仓库复制过去，按 [离线运行说明](offline/README.md) 加载镜像并执行 `offline/prepare.py`。Docker Engine 需要预先安装。仅下载任务资产归档本身仍不足以离线构建；归档内的 `BUNDLE_README.md` 说明的是单独归档的限制。离线补充包已对六类产品各选一个代表任务做无网络构建测试，尚未在完全断网主机上逐个重跑全部 52 个验证矩阵。
 
 ## 结果解读
 

@@ -1,1 +1,2 @@
 network_cve_datacon_verified_tasks.tar.zst filter=lfs diff=lfs merge=lfs -text
+offline/*.tar.zst filter=lfs diff=lfs merge=lfs -text
